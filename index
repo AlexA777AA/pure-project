@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>PURE Implementation Project Status</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #0f2f4f,
+        #17689a
+    );
+
+    color: white;
+    padding: 24px 45px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header p {
+    margin: 7px 0 0;
+    color: #d8ebf8;
+    font-size: 14px;
+}
+
+.date {
+    background: rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.edit-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: white;
+    color: #17689a;
+}
+
+.btn-save {
+    background: #19a66a;
+    color: white;
+}
+
+.btn-reset {
+    background: #e8eef4;
+    color: #40566c;
+}
+
+.edit-mode-label {
+    display: none;
+    background: #fff4d8;
+    color: #8a6200;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+body.edit-mode .edit-mode-label {
+    display: inline-block;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px 35px 40px;
+}
+
+
+/* =========================================================
+   OVERVIEW
+========================================================= */
+
+.overview {
+    display: grid;
+    grid-template-columns:
+        1.2fr 1fr 1fr 1fr;
+
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.overview-card {
+    background: white;
+    border: 1px solid #dce4ec;
+    border-radius: 13px;
+    padding: 18px 20px;
+    box-shadow:
+        0 3px 12px
+        rgba(20,40,60,0.05);
+}
+
+.overview-card.main {
+    border-left: 5px solid #17689a;
+}
+
+.overview-label {
+    color: #718096;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.overview-value {
+    margin-top: 7px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #173f63;
+}
+
+.overview-small {
+    margin-top: 5px;
+    color: #718096;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   EDITABLE
+========================================================= */
+
+.editable {
+    outline: none;
+    border-radius: 4px;
+}
+
+body.edit-mode .editable {
+    cursor: text;
+}
+
+body.edit-mode .editable:hover {
+    background: #f1f7fc;
+    box-shadow:
+        inset 0 0 0 1px #c8ddea;
+}
+
+body.edit-mode .editable:focus {
+    background: white;
+    box-shadow:
+        inset 0 0 0 2px #17689a;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 12px;
+}
+
+.section-title h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #173f63;
+}
+
+.section-title span {
+    font-size: 12px;
+    color: #718096;
+}
+
+
+/* =========================================================
+   STATUS BOARD
+========================================================= */
+
+.status-board {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.status-column {
+    background: #eef2f6;
+    border-radius: 15px;
+    padding: 14px;
+    min-height: 410px;
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5px 13px;
+}
+
+.status-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.status-count {
+    background: white;
+    border-radius: 20px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.green {
+    background: #19a66a;
+}
+
+.orange {
+    background: #e4a11b;
+}
+
+.blue {
+    background: #287fe8;
+}
+
+
+/* =========================================================
+   TASK
+========================================================= */
+
+.task {
+    background: white;
+    border-radius: 11px;
+    padding: 15px 16px;
+    margin-bottom: 11px;
+    border: 1px solid #dfe6ed;
+    box-shadow:
+        0 2px 7px
+        rgba(20,40,60,0.04);
+}
+
+.task-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #243b53;
+    margin-bottom: 7px;
+}
+
+.task-title a {
+    color: #243b53;
+    text-decoration: none;
+}
+
+.task-title a:hover {
+    color: #17689a;
+}
+
+.task-text {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #66788a;
+}
+
+.task-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.tag-done {
+    color: #087f4f;
+    background: #e7f7ef;
+}
+
+.tag-progress {
+    color: #9a6800;
+    background: #fff4d8;
+}
+
+.tag-next {
+    color: #1769a8;
+    background: #e7f2fc;
+}
+
+.link-indicator {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #e7f2fc;
+    color: #1769a8;
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   EDIT FIELDS
+========================================================= */
+
+.edit-fields {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e3eaf0;
+}
+
+body.edit-mode .edit-fields {
+    display: block;
+}
+
+.edit-field {
+    margin-bottom: 8px;
+}
+
+.edit-field label {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #718096;
+    margin-bottom: 4px;
+}
+
+.edit-field input,
+.edit-field textarea,
+.edit-field select {
+    width: 100%;
+    border: 1px solid #cbd8e3;
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+}
+
+.edit-field textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+
+/* =========================================================
+   TASK BUTTONS
+========================================================= */
+
+.task-controls {
+    display: none;
+    gap: 6px;
+    margin-top: 9px;
+}
+
+body.edit-mode .task-controls {
+    display: flex;
+}
+
+.small-btn {
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: #fde8e8;
+    color: #b42318;
+}
+
+
+/* =========================================================
+   ADD TASK
+========================================================= */
+
+.add-task {
+    display: none;
+    width: 100%;
+    border: 2px dashed #c4d1dc;
+    background: transparent;
+    color: #64748b;
+    border-radius: 9px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+body.edit-mode .add-task {
+    display: block;
+}
+
+
+/* =========================================================
+   ROADMAP
+========================================================= */
+
+.roadmap-box {
+    background: white;
+    border: 1px solid #dce4ec;
+    border-radius: 15px;
+    padding: 22px 25px;
+}
+
+.roadmap {
+    display: grid;
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    position: relative;
+}
+
+.roadmap:before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 8%;
+    right: 8%;
+    height: 3px;
+    background: #d9e2eb;
+}
+
+.step {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+.circle {
+    width: 46px;
+    height: 46px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    border: 4px solid white;
+}
+
+.step.done .circle {
+    background: #19a66a;
+}
+
+.step.active .circle {
+    background: #e4a11b;
+}
+
+.step.next .circle {
+    background: #287fe8;
+}
+
+.step h3 {
+    margin: 10px 0 4px;
+    font-size: 13px;
+    color: #243b53;
+}
+
+.step p {
+    margin: 0;
+    padding: 0 10px;
+    color: #718096;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   ROADMAP EDIT
+========================================================= */
+
+.roadmap-edit {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f5f8fb;
+    border-radius: 8px;
+}
+
+body.edit-mode .roadmap-edit {
+    display: block;
+}
+
+.roadmap-edit input,
+.roadmap-edit select {
+    width: 100%;
+    border: 1px solid #cbd8e3;
+    border-radius: 5px;
+    padding: 6px;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.roadmap-delete {
+    background: #fde8e8;
+    color: #b42318;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.add-roadmap {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+    border: 2px dashed #c4d1dc;
+    background: transparent;
+    color: #64748b;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+body.edit-mode .add-roadmap {
+    display: block;
+}
+
+
+/* =========================================================
+   PRIORITY
+========================================================= */
+
+.priority {
+    margin-top: 20px;
+    background: linear-gradient(
+        135deg,
+        #fff8e6,
+        #fffdf7
+    );
+
+    border: 1px solid #efd89b;
+    border-left: 5px solid #e4a11b;
+    border-radius: 13px;
+    padding: 17px 20px;
+}
+
+.priority strong {
+    color: #805d08;
+    font-size: 14px;
+}
+
+.priority p {
+    margin: 5px 0 0;
+    color: #6b5a30;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    text-align: center;
+    color: #8a99a8;
+    font-size: 11px;
+    padding-top: 18px;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #173f63;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 11px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:1000px) {
+
+    .overview {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .status-board {
+        grid-template-columns: 1fr;
+    }
+
+    .roadmap {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .roadmap:before {
+        display: none;
+    }
+}
+
+@media(max-width:600px) {
+
+    .header {
+        padding: 22px 20px;
+    }
+
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 20px 15px 30px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+
+<div class="header-top">
+
+<div>
+
+<h1 class="editable"
+    contenteditable="false">
+
+PURE Implementation Project Status
+
+</h1>
+
+<p class="editable"
+   contenteditable="false">
+
+Interfolio → PURE · Data Migration · Testing · Validation
+
+</p>
+
+</div>
+
+
+<div>
+
+<div class="edit-controls">
+
+<span class="edit-mode-label">
+EDIT MODE
+</span>
+
+<button class="edit-btn btn-edit"
+        onclick="toggleEdit()">
+
+✎ Edit Dashboard
+
+</button>
+
+<button class="edit-btn btn-save"
+        onclick="saveDashboard()">
+
+✓ Save Changes
+
+</button>
+
+<button class="edit-btn btn-reset"
+        onclick="resetDashboard()">
+
+↺ Reset
+
+</button>
+
+</div>
+
+
+<div class="date editable"
+     contenteditable="false"
+     id="dashboardDate"
+     style="margin-top:8px;">
+
+20 August 2026
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- =========================================================
+     OVERVIEW
+========================================================= -->
+
+<div class="overview">
+
+
+<div class="overview-card main">
+
+<div class="overview-label">
+Overall Status
+</div>
+
+<div class="overview-value editable"
+     contenteditable="false"
+     data-save="overview-status">
+
+Implementation in Progress
+
+</div>
+
+<div class="overview-small editable"
+     contenteditable="false"
+     data-save="overview-status-small">
+
+Foundation completed · Data preparation underway
+
+</div>
+
+</div>
+
+
+<div class="overview-card">
+
+<div class="overview-label">
+Completed
+</div>
+
+<div class="overview-value editable"
+     contenteditable="false"
+     data-save="overview-completed">
+
+2 Major Areas
+
+</div>
+
+<div class="overview-small editable"
+     contenteditable="false"
+     data-save="overview-completed-small">
+
+PURE foundation · Training & Manual
+
+</div>
+
+</div>
+
+
+<div class="overview-card">
+
+<div class="overview-label">
+Current Focus
+</div>
+
+<div class="overview-value editable"
+     contenteditable="false"
+     data-save="overview-focus">
+
+Data Mapping
+
+</div>
+
+<div class="overview-small editable"
+     contenteditable="false"
+     data-save="overview-focus-small">
+
+Interfolio sections → PURE sections
+
+</div>
+
+</div>
+
+
+<div class="overview-card">
+
+<div class="overview-label">
+Target
+</div>
+
+<div class="overview-value editable"
+     contenteditable="false"
+     data-save="overview-target">
+
+Oct–Nov 2026
+
+</div>
+
+<div class="overview-small editable"
+     contenteditable="false"
+     data-save="overview-target-small">
+
+Migration · Validation · Transition
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     STATUS
+========================================================= -->
+
+<div class="section-title">
+
+<h2>
+Project Status
+</h2>
+
+<span>
+High-level implementation view
+</span>
+
+</div>
+
+
+<div class="status-board">
+
+
+<!-- =========================================================
+     DONE
+========================================================= -->
+
+<div class="status-column"
+     data-column="done">
+
+<div class="status-header">
+
+<div class="status-title">
+
+<span class="dot green"></span>
+
+<span class="editable"
+      contenteditable="false">
+
+DONE
+
+</span>
+
+</div>
+
+<div class="status-count">
+
+Completed
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<a href="https://research-database-staging.oist.jp/admin/workspace/editor/overview/"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<span class="task-title-text">
+PURE Foundation
+</span>
+
+<span class="link-indicator">
+↗ Click for details
+</span>
+
+</a>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+University organisational structure, Units,
+Faculties and initial Faculty profiles established
+in PURE.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-done task-status-label">
+
+COMPLETED
+
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="PURE Foundation">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">University organisational structure, Units, Faculties and initial Faculty profiles established in PURE.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link"
+       value="https://research-database-staging.oist.jp/admin/workspace/editor/overview/">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="COMPLETED">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<a href="https://elseviercanvas.instructure.com/"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<span class="task-title-text">
+PURE Masterclasses
+</span>
+
+<span class="link-indicator">
+↗ Click for details
+</span>
+
+</a>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Required PURE Masterclass training completed,
+including quizzes and practical familiarisation.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-done task-status-label">
+COMPLETED
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="PURE Masterclasses">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Required PURE Masterclass training completed, including quizzes and practical familiarisation.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link"
+       value="https://elseviercanvas.instructure.com/">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="COMPLETED">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<a href="https://groups.oist.jp/fao/pure-manual"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<span class="task-title-text">
+PURE User Manual
+</span>
+
+<span class="link-indicator">
+↗ Click for details
+</span>
+
+</a>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Initial user manual created.
+Examples and practical guidance are being documented.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-done task-status-label">
+INITIAL VERSION COMPLETE
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="PURE User Manual">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Initial user manual created. Examples and practical guidance are being documented.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link"
+       value="https://groups.oist.jp/fao/pure-manual">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="INITIAL VERSION COMPLETE">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Initial Data Review
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Interfolio sections reviewed and potential
+PURE destinations identified.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-done task-status-label">
+INITIAL REVIEW COMPLETE
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Initial Data Review">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Interfolio sections reviewed and potential PURE destinations identified.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="INITIAL REVIEW COMPLETE">
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="add-task"
+        onclick="addTask(this)">
+
++ Add Task
+
+</button>
+
+</div>
+
+
+<!-- =========================================================
+     IN PROGRESS
+========================================================= -->
+
+<div class="status-column"
+     data-column="progress">
+
+<div class="status-header">
+
+<div class="status-title">
+
+<span class="dot orange"></span>
+
+<span class="editable"
+      contenteditable="false">
+
+IN PROGRESS
+
+</span>
+
+</div>
+
+<div class="status-count">
+Current
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<a href="https://office365oist.sharepoint.com/"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<span class="task-title-text">
+Interfolio → PURE Mapping
+</span>
+
+<span class="link-indicator">
+↗ Click for details
+</span>
+
+</a>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Reviewing each Interfolio section and identifying
+the appropriate PURE section.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-progress task-status-label">
+IN PROGRESS
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Interfolio → PURE Mapping">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Reviewing each Interfolio section and identifying the appropriate PURE section.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link"
+       value="https://office365oist.sharepoint.com/">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="IN PROGRESS">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+PURE Team Verification
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Meeting with Jeremy / PURE Implementation Team
+to verify proposed section mappings.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-progress task-status-label">
+MEETING TO ARRANGE
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="PURE Team Verification">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Meeting with Jeremy / PURE Implementation Team to verify proposed section mappings.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="MEETING TO ARRANGE">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Test User & PURE Testing
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Testing PURE functionality and confirming how
+the relevant sections behave in practice.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-progress task-status-label">
+IN PROGRESS
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Test User & PURE Testing">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Testing PURE functionality and confirming how the relevant sections behave in practice.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="IN PROGRESS">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Interfolio Data Quality
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Reviewing discrepancies and keeping source data
+as clean and accurate as possible before migration.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-progress task-status-label">
+ONGOING
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Interfolio Data Quality">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Reviewing discrepancies and keeping source data as clean and accurate as possible before migration.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="ONGOING">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Data Sources
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Confirming Grants, HR and Graduate School data
+sources and transfer arrangements.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-progress task-status-label">
+BEING CONFIRMED
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Data Sources">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Confirming Grants, HR and Graduate School data sources and transfer arrangements.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="BEING CONFIRMED">
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="add-task"
+        onclick="addTask(this)">
+
++ Add Task
+
+</button>
+
+</div>
+
+
+<!-- =========================================================
+     NEXT
+========================================================= -->
+
+<div class="status-column"
+     data-column="next">
+
+<div class="status-header">
+
+<div class="status-title">
+
+<span class="dot blue"></span>
+
+<span class="editable"
+      contenteditable="false">
+
+TO DO / NEXT
+
+</span>
+
+</div>
+
+<div class="status-count">
+Upcoming
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Confirm All Section Mappings
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Finalise the Interfolio → PURE mapping with
+confirmation from the PURE team.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+NEXT
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Confirm All Section Mappings">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Finalise the Interfolio → PURE mapping with confirmation from the PURE team.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="NEXT">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Obtain PURE Data Models / CSV Templates
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Obtain the required data models or CSV templates
+for the confirmed PURE sections.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+NEXT
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Obtain PURE Data Models / CSV Templates">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Obtain the required data models or CSV templates for the confirmed PURE sections.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="NEXT">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Prepare Migration Data
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Prepare and review the datasets according to the
+confirmed PURE structure.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+UPCOMING
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Prepare Migration Data">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Prepare and review the datasets according to the confirmed PURE structure.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="UPCOMING">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Merge Interfolio Data into PURE
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Coordinate with the PURE team to perform the
+technical data merge.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+UPCOMING
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Merge Interfolio Data into PURE">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Coordinate with the PURE team to perform the technical data merge.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="UPCOMING">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Clean & Validate Migrated Data
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Check completeness, accuracy and duplicates after
+migration.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+UPCOMING
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Clean & Validate Migrated Data">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Check completeness, accuracy and duplicates after migration.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="UPCOMING">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="task">
+
+<div class="task-title">
+
+<span class="task-title-text">
+Final Transition
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+
+Confirm final migration, Interfolio cut-off and
+transition of activity to PURE.
+
+</span>
+
+</div>
+
+<span class="task-tag tag-next task-status-label">
+OCT–NOV 2026
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input class="edit-title"
+       value="Final Transition">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea class="edit-description">Confirm final migration, Interfolio cut-off and transition of activity to PURE.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input class="edit-link">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input class="edit-status"
+       value="OCT–NOV 2026">
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="add-task"
+        onclick="addTask(this)">
+
++ Add Task
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     ROADMAP
+========================================================= -->
+
+<div class="section-title">
+
+<h2>
+Overall Roadmap
+</h2>
+
+<span>
+From foundation to final transition
+</span>
+
+</div>
+
+
+<div class="roadmap-box">
+
+<div class="roadmap"
+     id="roadmap">
+
+
+<!-- STEP 1 -->
+
+<div class="step done">
+
+<div class="circle">
+✓
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+1. Foundation
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+PURE structure and profiles established
+
+</p>
+
+<div class="roadmap-edit">
+
+<input class="roadmap-title"
+       value="1. Foundation">
+
+<input class="roadmap-description"
+       value="PURE structure and profiles established">
+
+<select class="roadmap-status">
+
+<option value="done"
+        selected>
+Done
+</option>
+
+<option value="active">
+Active
+</option>
+
+<option value="next">
+Next
+</option>
+
+</select>
+
+<button class="roadmap-delete"
+        onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="step done">
+
+<div class="circle">
+✓
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+2. Training
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+Masterclasses and initial manual completed
+
+</p>
+
+<div class="roadmap-edit">
+
+<input class="roadmap-title"
+       value="2. Training">
+
+<input class="roadmap-description"
+       value="Masterclasses and initial manual completed">
+
+<select class="roadmap-status">
+
+<option value="done"
+        selected>
+Done
+</option>
+
+<option value="active">
+Active
+</option>
+
+<option value="next">
+Next
+</option>
+
+</select>
+
+<button class="roadmap-delete"
+        onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="step active">
+
+<div class="circle">
+3
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+3. Confirm & Prepare
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+Mapping, data quality and testing
+
+</p>
+
+<div class="roadmap-edit">
+
+<input class="roadmap-title"
+       value="3. Confirm & Prepare">
+
+<input class="roadmap-description"
+       value="Mapping, data quality and testing">
+
+<select class="roadmap-status">
+
+<option value="done">
+Done
+</option>
+
+<option value="active"
+        selected>
+Active
+</option>
+
+<option value="next">
+Next
+</option>
+
+</select>
+
+<button class="roadmap-delete"
+        onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- STEP 4 -->
+
+<div class="step next">
+
+<div class="circle">
+4
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+4. Merge & Validate
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+Migration, cleaning and validation
+
+</p>
+
+<div class="roadmap-edit">
+
+<input class="roadmap-title"
+       value="4. Merge & Validate">
+
+<input class="roadmap-description"
+       value="Migration, cleaning and validation">
+
+<select class="roadmap-status">
+
+<option value="done">
+Done
+</option>
+
+<option value="active">
+Active
+</option>
+
+<option value="next"
+        selected>
+Next
+</option>
+
+</select>
+
+<button class="roadmap-delete"
+        onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- STEP 5 -->
+
+<div class="step next">
+
+<div class="circle">
+5
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+5. Transition
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+Final move from Interfolio to PURE
+
+</p>
+
+<div class="roadmap-edit">
+
+<input class="roadmap-title"
+       value="5. Transition">
+
+<input class="roadmap-description"
+       value="Final move from Interfolio to PURE">
+
+<select class="roadmap-status">
+
+<option value="done">
+Done
+</option>
+
+<option value="active">
+Active
+</option>
+
+<option value="next"
+        selected>
+Next
+</option>
+
+</select>
+
+<button class="roadmap-delete"
+        onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="add-roadmap"
+        onclick="addRoadmapStep()">
+
++ Add Roadmap Step
+
+</button>
+
+</div>
+
+
+<!-- =========================================================
+     PRIORITY
+========================================================= -->
+
+<div class="priority">
+
+<strong class="editable"
+        contenteditable="false">
+
+Current Priority
+
+</strong>
+
+<p class="editable"
+   contenteditable="false"
+   data-save="priority">
+
+Confirm the Interfolio → PURE section mapping with the
+PURE team, obtain the relevant PURE data models / CSV
+templates, and prepare the data for the controlled merge.
+
+</p>
+
+</div>
+
+
+<div class="footer">
+
+PURE Implementation · OIST · Database Administration
+
+</div>
+
+</div>
+
+
+<div class="toast"
+     id="toast">
+
+Changes saved successfully.
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   EDIT MODE
+========================================================= */
+
+let editMode = false;
+
+
+function toggleEdit() {
+
+    editMode = !editMode;
+
+    document.body.classList.toggle(
+        "edit-mode",
+        editMode
+    );
+
+    document
+        .querySelectorAll(".editable")
+        .forEach(el => {
+
+            el.contentEditable =
+                editMode
+                    ? "true"
+                    : "false";
+
+        });
+
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function saveDashboard() {
+
+    const data = {};
+
+
+    /* General text */
+
+    document
+        .querySelectorAll("[data-save]")
+        .forEach(el => {
+
+            data[el.dataset.save] =
+                el.innerText;
+
+        });
+
+
+    /* Date */
+
+    data.date =
+        document
+            .getElementById("dashboardDate")
+            .innerText;
+
+
+    /* Tasks */
+
+    data.tasks = [];
+
+
+    document
+        .querySelectorAll(".task")
+        .forEach(task => {
+
+            const title =
+                task.querySelector(
+                    ".edit-title"
+                );
+
+            const description =
+                task.querySelector(
+                    ".edit-description"
+                );
+
+            const link =
+                task.querySelector(
+                    ".edit-link"
+                );
+
+            const status =
+                task.querySelector(
+                    ".edit-status"
+                );
+
+
+            if (!title) {
+                return;
+            }
+
+
+            data.tasks.push({
+
+                title:
+                    title.value,
+
+                description:
+                    description
+                        ? description.value
+                        : "",
+
+                link:
+                    link
+                        ? link.value
+                        : "",
+
+                status:
+                    status
+                        ? status.value
+                        : ""
+
+            });
+
+        });
+
+
+    /* Roadmap */
+
+    data.roadmap = [];
+
+
+    document
+        .querySelectorAll(
+            "#roadmap .step"
+        )
+        .forEach(step => {
+
+            const title =
+                step.querySelector(
+                    ".roadmap-title"
+                );
+
+            const description =
+                step.querySelector(
+                    ".roadmap-description"
+                );
+
+            const status =
+                step.querySelector(
+                    ".roadmap-status"
+                );
+
+
+            if (!title) {
+                return;
+            }
+
+
+            data.roadmap.push({
+
+                title:
+                    title.value,
+
+                description:
+                    description.value,
+
+                status:
+                    status.value
+
+            });
+
+        });
+
+
+    /* Save */
+
+    localStorage.setItem(
+        "pureImplementationDashboard",
+        JSON.stringify(data)
+    );
+
+
+    showToast(
+        "Changes saved on this browser."
+    );
+
+}
+
+
+/* =========================================================
+   LOAD
+========================================================= */
+
+function loadDashboard() {
+
+    const saved =
+        localStorage.getItem(
+            "pureImplementationDashboard"
+        );
+
+
+    if (!saved) {
+        return;
+    }
+
+
+    try {
+
+        const data =
+            JSON.parse(saved);
+
+
+        /* General */
+
+        Object.keys(data)
+            .forEach(key => {
+
+                const element =
+                    document.querySelector(
+                        `[data-save="${key}"]`
+                    );
+
+
+                if (
+                    element &&
+                    typeof data[key] === "string"
+                ) {
+
+                    element.innerText =
+                        data[key];
+
+                }
+
+            });
+
+
+        /* Date */
+
+        if (data.date) {
+
+            document
+                .getElementById(
+                    "dashboardDate"
+                )
+                .innerText =
+                    data.date;
+
+        }
+
+
+        /* Tasks */
+
+        if (
+            Array.isArray(data.tasks)
+        ) {
+
+            const tasks =
+                document.querySelectorAll(
+                    ".task"
+                );
+
+
+            data.tasks.forEach(
+                (item, index) => {
+
+                    const task =
+                        tasks[index];
+
+
+                    if (!task) {
+                        return;
+                    }
+
+
+                    const title =
+                        task.querySelector(
+                            ".edit-title"
+                        );
+
+                    const description =
+                        task.querySelector(
+                            ".edit-description"
+                        );
+
+                    const link =
+                        task.querySelector(
+                            ".edit-link"
+                        );
+
+                    const status =
+                        task.querySelector(
+                            ".edit-status"
+                        );
+
+
+                    if (title) {
+                        title.value =
+                            item.title || "";
+                    }
+
+                    if (description) {
+                        description.value =
+                            item.description || "";
+                    }
+
+                    if (link) {
+                        link.value =
+                            item.link || "";
+                    }
+
+                    if (status) {
+                        status.value =
+                            item.status || "";
+                    }
+
+
+                    updateTaskDisplay(
+                        task
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* Roadmap */
+
+        if (
+            Array.isArray(data.roadmap)
+        ) {
+
+            const steps =
+                document.querySelectorAll(
+                    "#roadmap .step"
+                );
+
+
+            data.roadmap.forEach(
+                (item, index) => {
+
+                    const step =
+                        steps[index];
+
+
+                    if (!step) {
+                        return;
+                    }
+
+
+                    const title =
+                        step.querySelector(
+                            ".roadmap-title"
+                        );
+
+                    const description =
+                        step.querySelector(
+                            ".roadmap-description"
+                        );
+
+                    const status =
+                        step.querySelector(
+                            ".roadmap-status"
+                        );
+
+
+                    if (title) {
+                        title.value =
+                            item.title || "";
+                    }
+
+                    if (description) {
+                        description.value =
+                            item.description || "";
+                    }
+
+                    if (status) {
+                        status.value =
+                            item.status || "next";
+                    }
+
+
+                    updateRoadmapStep(
+                        step
+                    );
+
+                }
+            );
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Load error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   UPDATE TASK
+========================================================= */
+
+function updateTaskDisplay(task) {
+
+    const title =
+        task.querySelector(
+            ".edit-title"
+        );
+
+    const description =
+        task.querySelector(
+            ".edit-description"
+        );
+
+    const link =
+        task.querySelector(
+            ".edit-link"
+        );
+
+    const status =
+        task.querySelector(
+            ".edit-status"
+        );
+
+
+    const titleText =
+        task.querySelector(
+            ".task-title-text"
+        );
+
+    const descriptionText =
+        task.querySelector(
+            ".task-description"
+        );
+
+    const statusLabel =
+        task.querySelector(
+            ".task-status-label"
+        );
+
+
+    if (
+        title &&
+        titleText
+    ) {
+
+        titleText.innerText =
+            title.value;
+
+    }
+
+
+    if (
+        description &&
+        descriptionText
+    ) {
+
+        descriptionText.innerText =
+            description.value;
+
+    }
+
+
+    if (
+        status &&
+        statusLabel
+    ) {
+
+        statusLabel.innerText =
+            status.value;
+
+    }
+
+
+    /* Update existing link */
+
+    const anchor =
+        task.querySelector(
+            ".task-title a"
+        );
+
+
+    if (
+        link &&
+        link.value.trim()
+    ) {
+
+        if (anchor) {
+
+            anchor.href =
+                link.value.trim();
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   ADD TASK
+========================================================= */
+
+function addTask(button) {
+
+    const column =
+        button.closest(
+            ".status-column"
+        );
+
+
+    const type =
+        column.dataset.column;
+
+
+    let tag =
+        "tag-next";
+
+    let status =
+        "UPCOMING";
+
+
+    if (type === "done") {
+
+        tag =
+            "tag-done";
+
+        status =
+            "COMPLETED";
+
+    }
+
+
+    if (type === "progress") {
+
+        tag =
+            "tag-progress";
+
+        status =
+            "IN PROGRESS";
+
+    }
+
+
+    const task =
+        document.createElement(
+            "div"
+        );
+
+
+    task.className =
+        "task";
+
+
+    task.innerHTML = `
+
+<div class="task-title">
+
+<span class="task-title-text">
+New Task
+</span>
+
+</div>
+
+<div class="task-text">
+
+<span class="task-description">
+Add task description here.
+</span>
+
+</div>
+
+<span class="task-tag ${tag} task-status-label">
+${status}
+</span>
+
+<div class="edit-fields">
+
+<div class="edit-field">
+
+<label>Title</label>
+
+<input
+class="edit-title"
+value="New Task">
+
+</div>
+
+<div class="edit-field">
+
+<label>Description</label>
+
+<textarea
+class="edit-description">Add task description here.</textarea>
+
+</div>
+
+<div class="edit-field">
+
+<label>Link</label>
+
+<input
+class="edit-link"
+value="">
+
+</div>
+
+<div class="edit-field">
+
+<label>Status</label>
+
+<input
+class="edit-status"
+value="${status}">
+
+</div>
+
+</div>
+
+`;
+
+
+    column.insertBefore(
+        task,
+        button
+    );
+
+
+    updateTaskDisplay(
+        task
+    );
+
+}
+
+
+/* =========================================================
+   ROADMAP
+========================================================= */
+
+function addRoadmapStep() {
+
+    const roadmap =
+        document.getElementById(
+            "roadmap"
+        );
+
+
+    const number =
+        roadmap.querySelectorAll(
+            ".step"
+        ).length + 1;
+
+
+    const step =
+        document.createElement(
+            "div"
+        );
+
+
+    step.className =
+        "step next";
+
+
+    step.innerHTML = `
+
+<div class="circle">
+${number}
+</div>
+
+<h3 class="editable"
+    contenteditable="false">
+
+${number}. New Step
+
+</h3>
+
+<p class="editable"
+   contenteditable="false">
+
+Add roadmap description
+
+</p>
+
+<div class="roadmap-edit">
+
+<input
+class="roadmap-title"
+value="${number}. New Step">
+
+<input
+class="roadmap-description"
+value="Add roadmap description">
+
+<select class="roadmap-status">
+
+<option value="done">
+Done
+</option>
+
+<option value="active">
+Active
+</option>
+
+<option value="next"
+        selected>
+Next
+</option>
+
+</select>
+
+<button
+class="roadmap-delete"
+onclick="deleteRoadmapStep(this)">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+
+    roadmap.appendChild(
+        step
+    );
+
+
+    updateRoadmapStep(
+        step
+    );
+
+
+    if (editMode) {
+
+        step
+            .querySelectorAll(".editable")
+            .forEach(el => {
+
+                el.contentEditable =
+                    "true";
+
+            });
+
+    }
+
+}
+
+
+/* =========================================================
+   UPDATE ROADMAP
+========================================================= */
+
+function updateRoadmapStep(step) {
+
+    const title =
+        step.querySelector(
+            ".roadmap-title"
+        );
+
+    const description =
+        step.querySelector(
+            ".roadmap-description"
+        );
+
+    const status =
+        step.querySelector(
+            ".roadmap-status"
+        );
+
+
+    const titleDisplay =
+        step.querySelector(
+            "h3"
+        );
+
+    const descriptionDisplay =
+        step.querySelector(
+            "p"
+        );
+
+    const circle =
+        step.querySelector(
+            ".circle"
+        );
+
+
+    if (
+        title &&
+        titleDisplay
+    ) {
+
+        titleDisplay.innerText =
+            title.value;
+
+    }
+
+
+    if (
+        description &&
+        descriptionDisplay
+    ) {
+
+        descriptionDisplay.innerText =
+            description.value;
+
+    }
+
+
+    step.classList.remove(
+        "done",
+        "active",
+        "next"
+    );
+
+
+    const currentStatus =
+        status
+            ? status.value
+            : "next";
+
+
+    step.classList.add(
+        currentStatus
+    );
+
+
+    if (circle) {
+
+        if (
+            currentStatus === "done"
+        ) {
+
+            circle.innerText =
+                "✓";
+
+        } else {
+
+            const match =
+                title.value.match(
+                    /^\d+/
+                );
+
+
+            circle.innerText =
+                match
+                    ? match[0]
+                    : "?";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   DELETE ROADMAP
+========================================================= */
+
+function deleteRoadmapStep(button) {
+
+    if (
+        !confirm(
+            "Delete this roadmap step?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    button
+        .closest(".step")
+        .remove();
+
+}
+
+
+/* =========================================================
+   LIVE INPUT
+========================================================= */
+
+document.addEventListener(
+    "input",
+    function(event) {
+
+        const task =
+            event.target.closest(
+                ".task"
+            );
+
+
+        if (task) {
+
+            updateTaskDisplay(
+                task
+            );
+
+        }
+
+
+        const step =
+            event.target.closest(
+                ".step"
+            );
+
+
+        if (step) {
+
+            updateRoadmapStep(
+                step
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CHANGE
+========================================================= */
+
+document.addEventListener(
+    "change",
+    function(event) {
+
+        const task =
+            event.target.closest(
+                ".task"
+            );
+
+
+        if (task) {
+
+            updateTaskDisplay(
+                task
+            );
+
+        }
+
+
+        const step =
+            event.target.closest(
+                ".step"
+            );
+
+
+        if (step) {
+
+            updateRoadmapStep(
+                step
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetDashboard() {
+
+    const confirmed =
+        confirm(
+            "Reset the dashboard to the original version?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    localStorage.removeItem(
+        "pureImplementationDashboard"
+    );
+
+
+    location.reload();
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        2200
+    );
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadDashboard();
+
+</script>
+
+</body>
+
+</html>
